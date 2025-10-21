@@ -1,0 +1,21 @@
+version: '3.7'
+
+networks:
+  demo-network:
+    external: true
+
+services:
+  nuxt:
+    image: node:20.19-alpine
+    container_name: demo_nuxt_app
+    working_dir: /usr/src/app
+    volumes:
+      - ./:/usr/src/app
+      - /usr/src/app/node_modules
+    ports:
+      - '3003:3000'
+    command: sh -c "yarn install && yarn dev"
+    environment:
+      - HOST=0.0.0.0
+    networks:
+      - demo-network
